@@ -15,7 +15,7 @@ html,body{height:100%;background:#00040a}
 body{color:#fff;font:16px/20px "Circular Std",-apple-system,"Pretendard",sans-serif}
 .app{max-width:393px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;
  /* bg.png 파일을 같은 폴더에 넣으면 그라데이션 대신 표시돼요 */
- background:url(bg.png) center/cover,linear-gradient(180deg,#00040a 0,#010a24 22%,#012049 36%,#024575 47%,#5f7f9c 57%,#d6b295 68%,#ffa652 79%,#ff6a00 87%,#f00 96%)}
+ background:linear-gradient(#0000001a,#0000001a),url(bg.png) center/cover,linear-gradient(180deg,#00040a 0,#010a24 22%,#012049 36%,#024575 47%,#5f7f9c 57%,#d6b295 68%,#ffa652 79%,#ff6a00 87%,#f00 96%)}
 header{position:sticky;top:0;z-index:2;background-color:#00040a;flex:none;display:flex;align-items:flex-start;justify-content:space-between;padding:max(42px,env(safe-area-inset-top)) 19px 0;height:calc(max(42px,env(safe-area-inset-top)) + 61px)}
 h1{font-size:32px;font-weight:400;line-height:42px}
 .people{display:flex;gap:6px;background:none;border:0;cursor:pointer}
@@ -82,7 +82,7 @@ main[hidden]{display:none}
   <section class="info"><div class="dim">Stay</div><div>HANARé Kyoto</div><a class="map" data-q="https://maps.app.goo.gl/P5S7yXvzMpjFCAJCA">Map</a></section>
   <section class="info"><div class="dim">Weather</div><div id="wx">–</div><a class="src" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></section>
   <section class="info fx"><div class="dim">Currency Rate</div>
-   <div class="conv"><label>¥ <input id="jpy" type="text" inputmode="numeric" value="810" aria-label="엔화 금액"></label><span>→</span><label>₩ <input id="krw" type="text" inputmode="numeric" aria-label="원화 금액"></label></div>
+   <div class="conv"><label>¥ <input id="jpy" type="text" inputmode="numeric" value="100" aria-label="엔화 금액"></label><span>→</span><label>₩ <input id="krw" type="text" inputmode="numeric" aria-label="원화 금액"></label></div>
   </section>
  </main>
  <main id="diary" hidden></main>
