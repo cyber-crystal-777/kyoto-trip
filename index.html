@@ -650,6 +650,9 @@ function readKo(tokens){
 const trin=document.getElementById("trin"),trja=document.getElementById("trja"),trko=document.getElementById("trko");
 let tokenizerP=null,tokReady=false;
 // 발음용 사전은 처음 번역할 때만 내려받아요 (약 18MB, 이후에는 저장된 것을 사용)
+// kuromoji가 사전 주소의 "https://"를 "https:/"로 망가뜨려서(https 사이트에서 404) 주소를 바로잡아 줘요
+const xhrOpen=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u,...a){return xhrOpen.call(this,m,typeof u==="string"?u.replace(/^(https?):\/(?!\/)/,"$1://"):u,...a)};
 function loadTokenizer(){
  return tokenizerP||(tokenizerP=new Promise((res,rej)=>{
   const sc=document.createElement("script");sc.crossOrigin="anonymous";
@@ -661,7 +664,7 @@ function loadTokenizer(){
 async function pronounce(ja,id){
  if(!tokReady)trko.textContent="발음 불러오는 중…";
  try{const t=await loadTokenizer();if(id===trId)trko.textContent=readKo(t.tokenize(ja))}
- catch(e){if(id===trId)trko.textContent=""}
+ catch(e){if(id===trId)trko.textContent="발음을 불러오지 못했어요"}
 }
 let trTimer=null,trId=0;
 const decode=t=>{const e=document.createElement("textarea");e.innerHTML=t;return e.value};
